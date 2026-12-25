@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>RayZen | Host GoldHEN 14.05</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#000;
+      --panel:#080b09;
+      --line:#14251b;
+      --green:#00ff78;
+      --green-soft:#83ffb8;
+      --muted:#789184;
+      --red:#ff6262;
+      --amber:#ffd166;
+    }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--bg); color:#e9fff1; }
+    body {
+      min-height:100vh; display:flex; flex-direction:column;
+      font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+    }
+    header {
+      display:flex; align-items:center; gap:12px; padding:18px clamp(16px,4vw,34px);
+      border-bottom:1px solid var(--line); background:#020403;
+    }
+    .mark { width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 14px #00ff7880; }
+    .brand { font-size:15px; font-weight:800; letter-spacing:2px; color:var(--green); }
+    .sub { color:var(--muted); font-size:11px; letter-spacing:1px; }
+    .state { margin-left:auto; color:var(--green-soft); font-size:11px; letter-spacing:1px; }
+    main { width:min(900px,100%); margin:0 auto; padding:clamp(18px,4vw,34px); flex:1; }
+    .hero { margin:8px 0 22px; }
+    h1 { margin:0 0 5px; font-size:clamp(20px,4vw,28px); letter-spacing:1px; }
+    .desc { margin:0; color:var(--muted); }
+    .panel {
+      border:1px solid var(--line); background:linear-gradient(145deg,#080d0a,#030504);
+      border-radius:12px; overflow:hidden;
+    }
+    .panel-head { display:flex; justify-content:space-between; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line); }
+    .panel-head strong { color:var(--green-soft); font-size:12px; letter-spacing:1.2px; }
+    #percent { color:var(--green); font-variant-numeric:tabular-nums; }
+    .track { height:3px; background:#102016; }
+    #fill { width:0%; height:100%; background:var(--green); box-shadow:0 0 12px #00ff7880; transition:width .2s ease; }
+    #log {
+      min-height:280px; max-height:52vh; overflow:auto; padding:16px;
+      color:#b9d8c5; font-size:12px; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere;
+    }
+    .line { display:block; }
+    .time { color:#547563; }
+    .ok { color:var(--green-soft); }
+    .warn { color:var(--amber); }
+    .err { color:var(--red); }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    button {
+      appearance:none; border:1px solid #17643b; background:#06150c; color:var(--green);
+      border-radius:8px; padding:11px 16px; font:700 12px inherit; letter-spacing:.8px;
+      cursor:pointer; transition:background .15s,border-color .15s,transform .15s;
+    }
+    button:hover { background:#0a2414; border-color:var(--green); }
+    button:active { transform:translateY(1px); }
+    button:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+    button.secondary { border-color:var(--line); color:#b9d8c5; background:#050806; }
+    .note { margin:18px 2px 0; color:#6f8979; font-size:11px; }
+    footer { padding:14px 18px; border-top:1px solid var(--line); color:#4e6657; text-align:center; font-size:10px; letter-spacing:1px; }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <div class="brand">RAYZEN</div>
+      <div class="sub">HOST GOLDHEN · PS4 14.05</div>
+    </div>
+    <div class="state" id="state" role="status" aria-live="polite">AGUARDANDO</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>GoldHEN · Firmware 14.05</h1>
+      <p class="desc">Host exclusivo para PS4 com firmware 14.05.</p>
+    </section>
+
+    <section class="panel" aria-label="Progresso e registro">
+      <div class="panel-head">
+        <strong>STATUS DO HOST</strong>
+        <span id="percent">0%</span>
+      </div>
+      <div class="track" role="progressbar" aria-label="Progresso do status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+        <div id="fill"></div>
+      </div>
+      <div id="log" aria-live="polite">
+        <span class="line"><span class="ok">[OK]</span> Interface carregada.</span>
+        <span class="line"><span class="time">[INFO]</span> Pronto para verificar o ambiente.</span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="start" type="button">VERIFICAR</button>
+      <button id="clear" class="secondary" type="button">LIMPAR REGISTRO</button>
+    </div>
+    <p class="note">Este host identifica a versão do firmware e verifica a disponibilidade dos arquivos.</p>
+  </main>
+
+  <footer>RAYZEN · HOST GOLDHEN · FIRMWARE 14.05 · EDIÇÃO BLACK / GREEN</footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const log = $("log");
+      const fill = $("fill");
+      const percent = $("percent");
+      const progress = $("progress");
+      const state = $("state");
+      const startButton = $("start");
+      const clearButton = $("clear");
+
+      let running = false;
+
+      function write(message, type = "info") {
+        const row = document.createElement("span");
+        row.className = "line";
+        const stamp = document.createElement("span");
+        stamp.className = "time";
+        stamp.textContent = `[${new Date().toLocaleTimeString("pt-BR")}] `;
+        const content = document.createElement("span");
+        content.className = type === "ok" ? "ok" : type === "warn" ? "warn" : type === "err" ? "err" : "";
+        content.textContent = message;
+        row.append(stamp, content);
+        log.appendChild(row);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function setProgress(value) {
+        const safe = Math.max(0, Math.min(100, Math.round(value)));
+        fill.style.width = `${safe}%`;
+        percent.textContent = `${safe}%`;
+        progress.setAttribute("aria-valuenow", String(safe));
+      }
+
+      async function checkFile(path) {
+        try {
+          const response = await fetch(`${path}?_=${Date.now()}`, {
+            method: "HEAD",
+            cache: "no-store"
+          });
+          return response.ok;
+        } catch {
+          return false;
+        }
+      }
+
+      function detectFirmware() {
+        const match = navigator.userAgent.match(/PlayStation 4[ /]([\d.]+)/i);
+        return match ? match[1] : null;
+      }
+
+      async function diagnose() {
+        if (running) return;
+        running = true;
+        startButton.disabled = true;
+        state.textContent = "VERIFICANDO";
+        setProgress(0);
+        write("Iniciando verificação do ambiente...", "ok");
+
+        try {
+          const firmware = detectFirmware();
+          if (!firmware) {
+            state.textContent = "DISPOSITIVO NÃO IDENTIFICADO";
+            write("Não foi possível identificar um navegador de PS4.", "warn");
+            setProgress(100);
+            return;
+          }
+
+          write(`Firmware detectado: ${firmware}.`, "ok");
+          if (firmware !== "14.05") {
+            state.textContent = "FIRMWARE INCOMPATÍVEL";
+            write("Este host é destinado exclusivamente ao firmware 14.05.", "err");
+            setProgress(100);
+            return;
+          }
+
+          write("Firmware compatível com o perfil deste host: 14.05.", "ok");
+
+          const checks = [
+            ["Página do host", Promise.resolve(true)],
+            ["Fonte f.ttf", checkFile("f.ttf")],
+            ["Arquivo GoldHEN", checkFile("goldhen.bin")],
+            ["Worker RPC", checkFile("rpc_worker.js")]
+          ];
+
+          for (let i = 0; i < checks.length; i++) {
+            const [name, task] = checks[i];
+            const available = await task;
+            if (available) write(`${name}: disponível.`, "ok");
+            else write(`${name}: não encontrado ou inacessível.`, "warn");
+            setProgress(((i + 1) / checks.length) * 100);
+          }
+
+          state.textContent = "CONCLUÍDO";
+          write("Verificação concluída. Nenhum payload foi executado.", "ok");
+        } catch (error) {
+          state.textContent = "ERRO";
+          write(`Falha no diagnóstico: ${error?.message || "erro desconhecido"}`, "err");
+        } finally {
+          running = false;
+          startButton.disabled = false;
+        }
+      }
+
+      startButton.addEventListener("click", diagnose);
+      clearButton.addEventListener("click", () => {
+        log.replaceChildren();
+        setProgress(0);
+        state.textContent = "AGUARDANDO";
+        write("Registro limpo. Aguardando nova verificação.", "ok");
+      });
+    })();
+  </script>
+</body>
+</html>
