@@ -16,30 +16,23 @@ section{position:absolute;top:59%;width:100%;text-align:center}
 .label,footer{text-transform:uppercase;letter-spacing:.16em;font-size:.8em}
 .label{color:#92af9e}
 #hdr-st{font:bold 2.55em "Courier New",monospace;letter-spacing:-.06em;margin:.25em 0 .5em}
-#hdr-st:after{content:"";display:inline-block;background:currentColor;width:.45em;height:.09em;margin-left:.1em}
-#bar{display:block;margin:auto;width:19em;height:4px;background:#092b19;overflow:hidden}
-#fill{content:"";display:block;height:100%;background:repeating-linear-gradient(90deg,#00ff84 0,#00ff84 2.1%,#000 2.1%,#000 2.5%)}
-.loading #fill{width:40%;animation:move 1s infinite alternate}
-@keyframes move{to{transform:translateX(150%)}}
-.error #fill{width:0}
 footer{bottom:8%}
 #foot i{width:4em;height:1em;background:repeating-linear-gradient(90deg,#00ff84 0,#00ff84 7%,transparent 7%,transparent 14%,#00ff84 14%,#00ff84 17%,transparent 17%,transparent 22%)}
 svg{display:none}
 @media(max-aspect-ratio:1/1){body{font-size:3.3vw}main:before{height:29%;top:23%}section{top:56%}}
-@media(prefers-reduced-motion:reduce){.loading #fill{animation:none}}
 
 #hdr-fw span:before{content:" · "}
-#bar{position:absolute;top:76%;left:50%;transform:translateX(-50%)}
-#fill{width:100%}
-.loading #fill{width:40%}
-.error #fill{width:0}
 .row,#log,#b,#btn-hen,#payload-select,#btn-log,#msg,#out{display:none!important}
-@media(max-aspect-ratio:1/1){#bar{top:71%}}
-#hdr-st:after{animation:salto 1.1s ease-in-out infinite}
-@keyframes salto{0%,55%,100%{transform:translateY(0)}22%{transform:translateY(-.38em)}40%{transform:translateY(0)}48%{transform:translateY(-.09em)}}
 @media(max-aspect-ratio:1/1){#hdr-st{font-size:2.1em}}
-@media(prefers-reduced-motion:reduce){#hdr-st:after{animation:none}}
 #hdr-st.erro,#hdr-st.erro *{color:#ff4141}
+#medidor{display:flex;align-items:center;width:22em;max-width:86%;margin:auto}
+#bar{flex:1;height:.38em;background:#103320;border-radius:2px;overflow:hidden}
+#fill{display:block;height:100%;background:currentColor;width:0}
+#pct{min-width:4.8em;text-align:right;font-weight:bold}
+.erro+#medidor{color:#ff4141}
+.indefinido #fill{width:28%;animation:busca 1s ease-in-out infinite alternate}
+@keyframes busca{to{transform:translateX(255%)}}
+@media(prefers-reduced-motion:reduce){.indefinido #fill{animation:none}}
 </style>
 </head>
 <body>
@@ -55,8 +48,9 @@ svg{display:none}
 </svg>
 <div class="label">Andamento do Exploit</div>
 <div id="hdr-st" class="st" role="status">Pronto</div>
+<div id="medidor"><div id="bar" role="progressbar" aria-label="Carregamento do painel" aria-valuemin="0" aria-valuemax="100"><i id="fill"></i></div><output id="pct">—</output></div>
 </section>
-<div id="bar"><i id="fill"></i></div>
+
 <div class="row"><span aria-hidden="true">&gt;_</span>Registro do sistema</div>
 <div id="log" role="log" aria-label="Registro do sistema"></div>
 </main>
@@ -66,6 +60,38 @@ svg{display:none}
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>
 <a id="btn-log" href="results.log">Registro</a>
 <div id="msg" style="display:none"></div>
+<script>
+(function(){
+ var campo=document.getElementById('hdr-st');
+ var textos={READY:'Pronto',RUN:'Carregando…',RUNNING:'Carregando…',LOADING:'Carregando…',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Carregado',DONE:'Carregado',LOADED:'Carregado'};
+ function traduzir(){
+  var chave=campo.textContent.trim().toUpperCase().replace(/[.…!_]+$/,'');
+  var erro=/\b(ERR(?:O|OR)?S?|FAIL(?:ED|URE)?|FALH(?:AS?|OU)|EXCEPTION|EXCEÇÃO|TIMEOUT|TEMPO ESGOTADO|NÃO FOI POSSÍVEL|INCOMPATÍVEL|ACESSO NEGADO)\b/.test(chave.replace(/_/g,' ').replace(/\b(SEM|NO) (ERROS?|ERRORS?|FALHAS?|FAILURES?)\b/g,''));
+  campo.classList.toggle('erro',erro);
+  var valor=chave.match(/(?:^|\s)(\d+(?:[.,]\d+)?)\s*%$/);
+  var base=valor?chave.slice(0,valor.index).trim():chave;
+  var n=valor?Number(valor[1].replace(',','.')):null;
+  if(n>100)n=null;
+  var fim=/^(DONE|SUCCESS|FINISHED|COMPLETED?|FINALIZADO|CONCLU[IÍ]DO|SUCESSO)$/.test(base);
+  if(fim)n=100;
+  if(!valor && /^(PRONTO|READY)$/.test(base)) n=0;
+  var barra=document.getElementById('bar');
+  document.getElementById('pct').textContent=n===null?'—':String(n).replace('.',',')+'%';
+  document.getElementById('fill').style.width=n===null?'':n+'%';
+  barra.classList.toggle('indefinido',n===null&&!erro);
+  if(n===null)barra.removeAttribute('aria-valuenow');
+  else barra.setAttribute('aria-valuenow',n);
+  var rotulo=fim?"Finalizado":textos[base]||(valor?campo.textContent.trim().slice(0,valor.index).trim():campo.textContent);
+  if(rotulo!==campo.textContent){campo.textContent=rotulo;observador.takeRecords()}
+ }
+ var observador=new MutationObserver(traduzir);
+ observador.observe(campo,{subtree:true,characterData:true,childList:true});
+ traduzir();
+ window.addEventListener('error',function(){campo.textContent='Erro ao carregar'},true);
+})();
+</script>
+</body>
+</html>
 <script>
 (function(){
  var campo=document.getElementById('hdr-st');
