@@ -1,37 +1,67 @@
 <!doctype html>
 <html lang="pt-BR">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RayZenX9 · Prévia</title>
+<title>RayZenX9 | PS4 14.05</title>
 <style>
-body{margin:0;background:#040304 radial-gradient(ellipse at center,#28080e,transparent 68%);color:white;font:calc(12px + .55vw) Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh}
-main{width:66%;max-width:1040px}
-header,footer{display:flex;align-items:center;justify-content:space-between;color:#d4bcc0}
-b{font:bold italic 1.55em Arial;letter-spacing:-.06em;color:white}
-span{color:#ff384e}
-section{position:relative;overflow:hidden;margin:1.4em 0;background:linear-gradient(105deg,#100e10 20%,#31080f 72%,#750817);border:1px solid #63202b;border-radius:16px;padding:3.6em 6%}
-svg{position:absolute;right:-4%;height:112%;top:-6%;width:43%}
-h1{position:relative;margin:0;font-size:1.85em;letter-spacing:-.035em}
-i{display:inline-block;width:.63em;height:.63em;border:3px solid #ff4258;border-radius:50%;margin-right:.55em;vertical-align:middle}
-.load i{border-right-color:transparent;animation:spin .9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.error i,.done i{border:0;font-style:normal;color:#ff5265}
-.error i:before{content:"!"}.done i:before{content:"✓"}
-.error i,.done i{vertical-align:baseline}
-footer{font-size:.85em;letter-spacing:.07em}
-button{font:inherit;background:#190d10;border:1px solid #68202c;border-radius:7px;color:white;padding:.45em 1em;cursor:pointer}
-button:focus,button:hover{background:#a80923;outline:1px solid #ff7588}
-@media(max-width:850px){main{width:88%}h1{font-size:1.45em}svg{opacity:.35}section{padding:3em 4%}}
-@media(prefers-reduced-motion:reduce){.load i{animation:none}}
+*{box-sizing:border-box}
+body{margin:0;background:#040707;color:#f4fff8;font:calc(9px + .55vw) Arial,sans-serif;padding:14vh 15vw}
+#hdr,.row,#foot{display:flex;align-items:center;justify-content:space-between}
+#hdr{height:8vh}
+.brand{font:bold italic 2vw Arial;letter-spacing:-.055em}
+.brand span,.row span{color:#51ffa2}
+.brand svg{width:1.55em;vertical-align:middle;margin-right:.36em}
+#hdr-fw{font-weight:bold;letter-spacing:.05em}
+#hdr-fw span{color:#b1c5bf;font-weight:400;border-left:1px solid #486057;padding-left:1em;margin-left:1em}
+main{margin-top:3vh;border:1px solid #294139;border-radius:1vw;background:#0b1110;overflow:hidden}
+.hero{position:relative;height:21vh;background:radial-gradient(ellipse at 72% 75%,#075438,transparent 55%),linear-gradient(120deg,#0c1715,#03261b);overflow:hidden}
+.hero svg{position:absolute;right:0;top:0;width:76%;height:100%}
+.label,.row,#foot{font-size:calc(7px + .51vw);font-weight:bold;letter-spacing:.13em;text-transform:uppercase}
+.label{position:absolute;left:4%;top:24%;color:#a4dfc6}
+.st{position:absolute;left:4%;top:43%;font-size:3.25vw;font-weight:700;letter-spacing:-.05em}
+.st:before{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#51ffa2;box-shadow:0 0 .38em #30ff98;vertical-align:middle;margin-right:.34em}
+#bar{height:4px;background:#204136}
+#fill{display:block;height:100%;width:0;background:#51ffa2}
+.row{margin:0 4%;height:8vh;border-bottom:1px solid #25342f;justify-content:flex-start}
+.row span{font:bold 1.5em monospace;margin-right:.65em}
+#log{height:21vh;overflow:auto;padding:3vh 4%;white-space:pre-wrap;word-wrap:break-word;line-height:1.55}
+#log:empty:before{content:"Nenhum evento registrado.";color:#b3c5be}
+#foot{height:7vh;color:#9ab1a7;font-size:calc(6px + .53vw)}
+#foot i{width:3em;height:.8em;transform:skew(-30deg);background:repeating-linear-gradient(90deg,#4ee895 0,#4ee895 15%,transparent 15%,transparent 33%)}
+.ok{color:#51ffa2}.bad{color:#ff9090}.warn{color:#ffcf77}.dim{color:#aec2ba}
+#b,#btn-hen,#payload-select,#btn-log,#msg,#out{display:none!important}
+@media(max-aspect-ratio:6/5){
+body{font-size:16px;padding:5vh 5vw}.brand{font-size:5vw}#hdr-fw,#foot{font-size:3vw}.row,.label{font-size:12px}.st{font-size:7vw}.hero svg{top:30%;width:100%}#log{height:26vh}
+}
 </style>
+</head>
+<body>
+<header id="hdr">
+<div class="brand"><svg viewBox="0 0 58 38" aria-hidden="true"><path fill="#51ffa2" d="M15 1H55L48 13H9ZM6 19H26L16 37H0ZM29 19H45L56 37H40Z"/></svg>RayZen<span>X9</span></div>
+<div id="hdr-fw">PS4<span>Versão 14.05</span></div>
+</header>
 <main>
-<header><b>RayZen<span>X9</span></b> PS4 · Versão 14.05</header>
-<section>
-<svg viewBox="0 0 300 200" aria-hidden="true"><defs><linearGradient id="r" x2="1" y2="1"><stop stop-color="#ff6476"/><stop offset=".55" stop-color="#ff0b32"/><stop offset="1" stop-color="#8a001a"/></linearGradient></defs><path fill="url(#r)" d="M87 26H270L240 76H58ZM48 97H132L87 174H3ZM149 97H219L265 174H196Z"/></svg>
-<h1 class="load" role="status"><i aria-hidden="true"></i>Carregando…</h1>
+<section class="hero">
+<svg aria-hidden="true" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" stroke="url(#green)" stroke-width="1.8">
+<defs><linearGradient id="green"><stop stop-color="#00ff95" stop-opacity="0"/><stop offset=".55" stop-color="#74ffad"/><stop offset="1" stop-color="#00eb94"/></linearGradient></defs>
+<path opacity="0.22" d="M0 190 C260 180 325 515 538 207 S840 60 1080 130"/><path opacity="0.29" d="M0 199 C260 198 325 473 538 195 S840 111 1080 148"/><path opacity="0.35" d="M0 208 C260 216 325 431 538 183 S840 162 1080 166"/><path opacity="0.42" d="M0 217 C260 234 325 389 538 171 S840 213 1080 184"/><path opacity="0.48" d="M0 226 C260 252 325 347 538 159 S840 264 1080 202"/><path opacity="0.55" d="M0 235 C260 270 325 305 538 147 S840 315 1080 220"/><path opacity="0.62" d="M0 244 C260 288 325 263 538 135 S840 366 1080 238"/><path opacity="0.68" d="M0 253 C260 306 325 221 538 123 S840 417 1080 256"/><path opacity="0.75" d="M0 262 C260 324 325 179 538 111 S840 468 1080 274"/><path opacity="0.81" d="M0 271 C260 342 325 137 538 99 S840 519 1080 292"/><path opacity="0.88" d="M0 280 C260 360 325 95 538 87 S840 570 1080 310"/><path opacity="0.95" d="M0 289 C260 378 325 53 538 75 S840 621 1080 328"/>
+</svg>
+<div class="label">Estado do painel</div>
+<div id="hdr-st" class="st" role="status">Pronto</div>
 </section>
-<footer>RayZenX <div><button aria-label="Estado anterior">←</button> <button aria-label="Próximo estado">→</button></div></footer>
+<div id="bar"><i id="fill"></i></div>
+<div class="row"><span aria-hidden="true">&gt;_</span>Registro do sistema</div>
+<div id="log" role="log" aria-label="Registro do sistema"></div>
 </main>
+<footer id="foot">Painel GoldHEN<i aria-hidden="true"></i></footer>
+<button id="b" type="button" aria-hidden="true" tabindex="-1">Administrador</button>
+<select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
+<button id="btn-hen" type="button" disabled>GOLDHEN</button>
+<a id="btn-log" href="results.log">Registro</a>
+<div id="msg" style="display:none"></div>
+</body>
+</html>
 <script>
 var n=0,h=document.querySelector('h1'),buttons=document.querySelectorAll('button');
 function mostrar(d){
