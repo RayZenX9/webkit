@@ -32,17 +32,14 @@ svg{display:none}
 </head>
 <body>
 <header id="hdr">
-<div class="brand"><svg viewBox="0 0 58 38" aria-hidden="true"><path fill="#51ffa2" d="M15 1H55L48 13H9ZM6 19H26L16 37H0ZM29 19H45L56 37H40Z"/></svg>RayZen<span>X9</span></div>
+<div class="brand">RayZen<span>X9</span></div>
 <div id="hdr-fw">PS4<span>Versão 14.05</span></div>
 </header>
 <main>
 <section class="hero">
-<svg aria-hidden="true" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" stroke="url(#green)" stroke-width="1.8">
-<defs><linearGradient id="green"><stop stop-color="#00ff95" stop-opacity="0"/><stop offset=".55" stop-color="#74ffad"/><stop offset="1" stop-color="#00eb94"/></linearGradient></defs>
-<path opacity="0.22" d="M0 190 C260 180 325 515 538 207 S840 60 1080 130"/><path opacity="0.29" d="M0 199 C260 198 325 473 538 195 S840 111 1080 148"/><path opacity="0.35" d="M0 208 C260 216 325 431 538 183 S840 162 1080 166"/><path opacity="0.42" d="M0 217 C260 234 325 389 538 171 S840 213 1080 184"/><path opacity="0.48" d="M0 226 C260 252 325 347 538 159 S840 264 1080 202"/><path opacity="0.55" d="M0 235 C260 270 325 305 538 147 S840 315 1080 220"/><path opacity="0.62" d="M0 244 C260 288 325 263 538 135 S840 366 1080 238"/><path opacity="0.68" d="M0 253 C260 306 325 221 538 123 S840 417 1080 256"/><path opacity="0.75" d="M0 262 C260 324 325 179 538 111 S840 468 1080 274"/><path opacity="0.81" d="M0 271 C260 342 325 137 538 99 S840 519 1080 292"/><path opacity="0.88" d="M0 280 C260 360 325 95 538 87 S840 570 1080 310"/><path opacity="0.95" d="M0 289 C260 378 325 53 538 75 S840 621 1080 328"/>
-</svg>
+
 <div class="label">Andamento do Exploit</div>
-<div id="hdr-st" class="st" role="status">Pronto</div>
+<div id="hdr-st" class="st" role="status">Página aberta</div>
 <div id="bar" aria-hidden="true"></div>
 </section>
 
@@ -69,73 +66,22 @@ svg{display:none}
   var rotulo=fim?'Finalizado':textos[base]||campo.textContent.replace(/\s*\d+(?:[.,]\d+)?%\s*$/,'').trim()||'Carregando…';
   if(rotulo!==campo.textContent){campo.textContent=rotulo;observador.takeRecords()}
  }
- var observador=new MutationObserver(traduzir);
+ var observador;
+ if(window.MutationObserver){
+ observador=new MutationObserver(traduzir);
  observador.observe(campo,{subtree:true,characterData:true,childList:true});
- traduzir();
+ }
+ campo.textContent='Carregando…';
+ function pronto(){
+   if(campo.textContent==='Carregando…')campo.textContent='Painel carregado';
+ }
+ if(document.readyState==='complete')pronto();
+ else window.addEventListener('load',pronto);
  window.addEventListener('error',function(){campo.textContent='Erro ao carregar'},true);
 })();
 </script>
 </body>
 </html>
-<script>
-(function(){
- var campo=document.getElementById('hdr-st');
- var textos={READY:'Pronto',RUN:'Carregando…',RUNNING:'Carregando…',LOADING:'Carregando…',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Carregado',DONE:'Carregado',LOADED:'Carregado'};
- function traduzir(){
-  var chave=campo.textContent.trim().toUpperCase().replace(/[.…!_]+$/,'');
-  var erro=/\b(ERR(?:O|OR)?S?|FAIL(?:ED|URE)?|FALH(?:AS?|OU)|EXCEPTION|EXCEÇÃO|TIMEOUT|TEMPO ESGOTADO|NÃO FOI POSSÍVEL|INCOMPATÍVEL|ACESSO NEGADO)\b/.test(chave.replace(/_/g,' ').replace(/\b(SEM|NO) (ERROS?|ERRORS?|FALHAS?|FAILURES?)\b/g,''));
-  campo.classList.toggle('erro',erro);
-  var valor=chave.match(/(?:^|\s)(\d+(?:[.,]\d+)?)\s*%$/);
-  var base=valor?chave.slice(0,valor.index).trim():chave;
-  var n=valor?Number(valor[1].replace(',','.')):null;
-  if(n>100)n=null;
-  var fim=/^(DONE|SUCCESS|FINISHED|COMPLETED?|FINALIZADO|CONCLU[IÍ]DO|SUCESSO)$/.test(base);
-  if(fim)n=100;
-  if(!valor && /^(PRONTO|READY)$/.test(base)) n=0;
-  var barra=document.getElementById('bar');
-  document.getElementById('pct').textContent=n===null?'—':String(n).replace('.',',')+'%';
-  document.getElementById('fill').style.width=n===null?'':n+'%';
-  barra.classList.toggle('indefinido',n===null&&!erro);
-  if(n===null)barra.removeAttribute('aria-valuenow');
-  else barra.setAttribute('aria-valuenow',n);
-  var rotulo=fim?"Finalizado":textos[base]||(valor?campo.textContent.trim().slice(0,valor.index).trim():campo.textContent);
-  if(rotulo!==campo.textContent){campo.textContent=rotulo;observador.takeRecords()}
- }
- var observador=new MutationObserver(traduzir);
- observador.observe(campo,{subtree:true,characterData:true,childList:true});
- traduzir();
- window.addEventListener('error',function(){campo.textContent='Erro ao carregar'},true);
-})();
-</script>
-</body>
-</html>
-<script>
-(function(){
- var campo=document.getElementById('hdr-st');
- var textos={READY:'Pronto',RUN:'Carregando…',RUNNING:'Carregando…',LOADING:'Carregando…',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Carregado',DONE:'Carregado',LOADED:'Carregado'};
- function traduzir(){
-  var chave=campo.textContent.trim().toUpperCase().replace(/[.…!_]+$/,'');
-  var erro=/\b(ERR(?:O|OR)?S?|FAIL(?:ED|URE)?|FALH(?:AS?|OU)|EXCEPTION|EXCEÇÃO|TIMEOUT|TEMPO ESGOTADO|NÃO FOI POSSÍVEL|INCOMPATÍVEL|ACESSO NEGADO)\b/.test(chave.replace(/_/g,' ').replace(/\b(SEM|NO) (ERROS?|ERRORS?|FALHAS?|FAILURES?)\b/g,''));
-  campo.classList.toggle('erro',erro);
-  if(textos[chave]) campo.textContent=textos[chave];
- }
- traduzir();
- new MutationObserver(traduzir).observe(campo,{subtree:true,characterData:true,childList:true});
-})();
-</script>
-</body>
-</html>
-<script>
-var n=0,h=document.querySelector('h1'),buttons=document.querySelectorAll('button');
-function mostrar(d){
- n=(n+d+3)%3;
- h.className=['load','error','done'][n];
- h.lastChild.nodeValue=['Carregando…','Erro ao carregar','GoldHEN carregado'][n];
-}
-buttons[0].onclick=function(){mostrar(-1)};
-buttons[1].onclick=function(){mostrar(1)};
-document.onkeydown=function(e){if(e.keyCode===37)mostrar(-1);if(e.keyCode===39)mostrar(1)};
-</script></html>
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
 var __lastP=-1;
