@@ -1,4 +1,30 @@
 <!doctype html>
+<head>
+    <style>
+        *{box-sizing:border-box}
+html{height:100%;background:#030605}
+body{margin:auto;height:100%;max-width:1280px;display:flex;flex-direction:column;padding:5vh 5%;background:radial-gradient(ellipse at 75% 0%,#09312388,transparent 58%),#030605;color:#eefbf5;font:14px/1.65 Consolas,monospace}
+#hdr{display:flex;align-items:center;flex-wrap:wrap;padding:24px;background:linear-gradient(115deg,#11221c,#09100e);border:1px solid #254238;border-radius:16px 16px 0 0;gap:16px}
+#hdr b{font:800 17px Arial,sans-serif;letter-spacing:1px;color:#f0fff8}
+#hdr b:before{content:"";display:inline-block;vertical-align:middle;width:8px;height:22px;transform:skew(-28deg);background:#48ffa3;box-shadow:11px 0 #16ae71;margin:0 25px 0 5px}
+#hdr span,#foot{color:#a3baaf;font-size:12px;letter-spacing:1px}
+#hdr .st{margin-left:auto;border:1px solid currentColor;border-radius:20px;padding:5px 13px;color:#61f9ae;font:bold 11px monospace;letter-spacing:1px}
+#hdr .st:before{content:"●  "}
+#hdr .st.run{color:#8ce3ff}
+#bar{background:#19382c;flex:0 0 4px}
+#bar i,#bar.ok i{display:block;height:100%;width:0;background:linear-gradient(90deg,#008954,#58ffae);transition:width .25s}
+#bar.bad i{background:#ff8383}
+#log{flex:1;min-height:0;overflow:auto;padding:25px;background:linear-gradient(#0c1612,#070c0a);border:1px solid #20362c;white-space:pre-wrap;word-break:break-word;color:#dbece4;font:14px/1.95 Consolas,monospace;scrollbar-color:#30664e #08110e}
+#log:before{content:">_   REGISTRO DO SISTEMA";display:block;font:bold 12px monospace;letter-spacing:2px;color:#54efa4;border-bottom:1px solid #20362c;padding-bottom:18px;margin-bottom:18px}
+#log .ok{color:#63f3ae}
+#log .dim{color:#94ad9f}
+#log .warn{color:#ffcf77}
+#log .bad,#hdr .st.bad{color:#ff9090}
+#foot{padding:15px 24px;background:#0d1713;border:1px solid #20362c;border-top:none;border-radius:0 0 16px 16px}
+@media(max-width:680px){body{padding:12px}#hdr,#log,#foot{padding:15px}#hdr b{width:100%;font-size:15px}#log{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
+    </style>
+</head>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
