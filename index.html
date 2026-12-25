@@ -35,6 +35,11 @@ svg{display:none}
 .error #fill{width:0}
 .row,#log,#b,#btn-hen,#payload-select,#btn-log,#msg,#out{display:none!important}
 @media(max-aspect-ratio:1/1){#bar{top:71%}}
+#hdr-st:after{animation:salto 1.1s ease-in-out infinite}
+@keyframes salto{0%,55%,100%{transform:translateY(0)}22%{transform:translateY(-.38em)}40%{transform:translateY(0)}48%{transform:translateY(-.09em)}}
+@media(max-aspect-ratio:1/1){#hdr-st{font-size:2.1em}}
+@media(prefers-reduced-motion:reduce){#hdr-st:after{animation:none}}
+#hdr-st.erro,#hdr-st.erro *{color:#ff4141}
 </style>
 </head>
 <body>
@@ -61,6 +66,20 @@ svg{display:none}
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>
 <a id="btn-log" href="results.log">Registro</a>
 <div id="msg" style="display:none"></div>
+<script>
+(function(){
+ var campo=document.getElementById('hdr-st');
+ var textos={READY:'Pronto',RUN:'Carregando…',RUNNING:'Carregando…',LOADING:'Carregando…',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Carregado',DONE:'Carregado',LOADED:'Carregado'};
+ function traduzir(){
+  var chave=campo.textContent.trim().toUpperCase().replace(/[.…!_]+$/,'');
+  var erro=/\b(ERR(?:O|OR)?S?|FAIL(?:ED|URE)?|FALH(?:AS?|OU)|EXCEPTION|EXCEÇÃO|TIMEOUT|TEMPO ESGOTADO|NÃO FOI POSSÍVEL|INCOMPATÍVEL|ACESSO NEGADO)\b/.test(chave.replace(/_/g,' ').replace(/\b(SEM|NO) (ERROS?|ERRORS?|FALHAS?|FAILURES?)\b/g,''));
+  campo.classList.toggle('erro',erro);
+  if(textos[chave]) campo.textContent=textos[chave];
+ }
+ traduzir();
+ new MutationObserver(traduzir).observe(campo,{subtree:true,characterData:true,childList:true});
+})();
+</script>
 </body>
 </html>
 <script>
