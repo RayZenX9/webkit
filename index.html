@@ -9,42 +9,55 @@
 <title>RayZenX9 | PS4 14.05</title>
 <style>
 *{box-sizing:border-box}
-html{height:100%;background:#030605}
-body{margin:auto;height:100%;max-width:1280px;display:flex;flex-direction:column;padding:5vh 5%;background:radial-gradient(ellipse at 75% 0%,#09312388,transparent 58%),#030605;color:#eefbf5;font:14px/1.65 Consolas,monospace}
-#hdr{display:flex;align-items:center;flex-wrap:wrap;padding:24px;background:linear-gradient(115deg,#11221c,#09100e);border:1px solid #254238;border-radius:16px 16px 0 0;gap:16px}
-#hdr b{font:800 17px Arial,sans-serif;letter-spacing:1px;color:#f0fff8}
-#hdr b:before{content:"";display:inline-block;vertical-align:middle;width:8px;height:22px;transform:skew(-28deg);background:#48ffa3;box-shadow:11px 0 #16ae71;margin:0 25px 0 5px}
-#hdr span,#foot{color:#a3baaf;font-size:12px;letter-spacing:1px}
-#hdr .st{margin-left:auto;border:1px solid currentColor;border-radius:20px;padding:5px 13px;color:#61f9ae;font:bold 11px monospace;letter-spacing:1px}
-#hdr .st:before{content:"●  "}
-#hdr .st.run{color:#8ce3ff}
-#bar{background:#19382c;flex:0 0 4px}
-#bar i,#bar.ok i{display:block;height:100%;width:0;background:linear-gradient(90deg,#008954,#58ffae);transition:width .25s}
-#bar.bad i{background:#ff8383}
-#log{flex:1;min-height:0;overflow:auto;padding:25px;background:linear-gradient(#0c1612,#070c0a);border:1px solid #20362c;white-space:pre-wrap;word-break:break-word;color:#dbece4;font:14px/1.95 Consolas,monospace;scrollbar-color:#30664e #08110e}
-#log:before{content:">_   REGISTRO DO SISTEMA";display:block;font:bold 12px monospace;letter-spacing:2px;color:#54efa4;border-bottom:1px solid #20362c;padding-bottom:18px;margin-bottom:18px}
-#log .ok{color:#63f3ae}
-#log .dim{color:#94ad9f}
-#log .warn{color:#ffcf77}
-#log .bad,#hdr .st.bad{color:#ff9090}
-#foot{padding:15px 24px;background:#0d1713;border:1px solid #20362c;border-top:none;border-radius:0 0 16px 16px}
-@media(max-width:680px){body{padding:12px}#hdr,#log,#foot{padding:15px}#hdr b{width:100%;font-size:15px}#log{font-size:13px}}
-@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
-
-#hdr,#foot{flex-shrink:0}
-#log:empty:after{content:"Nenhum registro nesta sessão.";color:#94ad9f}
+body{margin:0;background:#040707;color:#f4fff8;font:1.6vw Arial,sans-serif;padding:6vh 7vw}
+#hdr,.row,#foot{display:flex;align-items:center;justify-content:space-between}
+#hdr{height:8vh}
+.brand{font:bold italic 2.65vw Arial;letter-spacing:-.055em}
+.brand span,.row span{color:#51ffa2}
+.brand svg{width:1.55em;vertical-align:middle;margin-right:.36em}
+#hdr-fw{font-weight:bold;letter-spacing:.05em}
+#hdr-fw span{color:#b1c5bf;font-weight:400;border-left:1px solid #486057;padding-left:1em;margin-left:1em}
+main{margin-top:5vh;border:1px solid #294139;border-radius:1.5vw;background:#0b1110;overflow:hidden}
+.hero{position:relative;height:30vh;background:radial-gradient(ellipse at 72% 75%,#075438,transparent 55%),linear-gradient(120deg,#0c1715,#03261b);overflow:hidden}
+.hero svg{position:absolute;right:0;top:0;width:76%;height:100%}
+.label,.row,#foot{font-size:1.28vw;font-weight:bold;letter-spacing:.13em;text-transform:uppercase}
+.label{position:absolute;left:4%;top:24%;color:#a4dfc6}
+.st{position:absolute;left:4%;top:40%;font-size:5.3vw;font-weight:700;letter-spacing:-.05em}
+.st:before{content:"";display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#51ffa2;box-shadow:0 0 .38em #30ff98;vertical-align:middle;margin-right:.34em}
+#bar{height:4px;background:#204136}
+#fill{display:block;height:100%;width:0;background:#51ffa2}
+.row{margin:0 4%;height:10vh;border-bottom:1px solid #25342f;justify-content:flex-start}
+.row span{font:bold 1.5em monospace;margin-right:.65em}
+#log{height:25vh;overflow:auto;padding:3vh 4%;white-space:pre-wrap;word-wrap:break-word;line-height:1.55}
+#log:empty:before{content:"Nenhum evento registrado.";color:#b3c5be}
+#foot{height:7vh;color:#9ab1a7;font-size:1.13vw}
+#foot i{width:3em;height:.8em;transform:skew(-30deg);background:repeating-linear-gradient(90deg,#4ee895 0,#4ee895 15%,transparent 15%,transparent 33%)}
+.ok{color:#51ffa2}.bad{color:#ff9090}.warn{color:#ffcf77}.dim{color:#aec2ba}
 #b,#btn-hen,#payload-select,#btn-log,#msg,#out{display:none!important}
+@media(max-aspect-ratio:6/5){
+body{font-size:16px;padding:5vh 5vw}.brand{font-size:5vw}#hdr-fw,#foot{font-size:3vw}.row,.label{font-size:12px}.st{font-size:10vw}.hero svg{top:30%;width:100%}#log{height:26vh}
+}
 </style>
 </head>
 <body>
-<div id="hdr">
-  <b>RAYZENX9 · GOLDHEN HOST</b>
-  <span id="hdr-fw">PS4 14.05</span>
-  <div id="hdr-st" class="st" role="status">PRONTO</div>
-</div>
+<header id="hdr">
+<div class="brand"><svg viewBox="0 0 58 38" aria-hidden="true"><path fill="#51ffa2" d="M15 1H55L48 13H9ZM6 19H26L16 37H0ZM29 19H45L56 37H40Z"/></svg>RayZen<span>X9</span></div>
+<div id="hdr-fw">PS4<span>Firmware 14.05</span></div>
+</header>
+<main>
+<section class="hero">
+<svg aria-hidden="true" viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" stroke="url(#green)" stroke-width="1.8">
+<defs><linearGradient id="green"><stop stop-color="#00ff95" stop-opacity="0"/><stop offset=".55" stop-color="#74ffad"/><stop offset="1" stop-color="#00eb94"/></linearGradient></defs>
+<path opacity="0.22" d="M0 190 C260 180 325 515 538 207 S840 60 1080 130"/><path opacity="0.24" d="M0 193 C260 186 325 501 538 203 S840 77 1080 136"/><path opacity="0.26" d="M0 196 C260 192 325 487 538 199 S840 94 1080 142"/><path opacity="0.29" d="M0 199 C260 198 325 473 538 195 S840 111 1080 148"/><path opacity="0.31" d="M0 202 C260 204 325 459 538 191 S840 128 1080 154"/><path opacity="0.33" d="M0 205 C260 210 325 445 538 187 S840 145 1080 160"/><path opacity="0.35" d="M0 208 C260 216 325 431 538 183 S840 162 1080 166"/><path opacity="0.37" d="M0 211 C260 222 325 417 538 179 S840 179 1080 172"/><path opacity="0.40" d="M0 214 C260 228 325 403 538 175 S840 196 1080 178"/><path opacity="0.42" d="M0 217 C260 234 325 389 538 171 S840 213 1080 184"/><path opacity="0.44" d="M0 220 C260 240 325 375 538 167 S840 230 1080 190"/><path opacity="0.46" d="M0 223 C260 246 325 361 538 163 S840 247 1080 196"/><path opacity="0.48" d="M0 226 C260 252 325 347 538 159 S840 264 1080 202"/><path opacity="0.51" d="M0 229 C260 258 325 333 538 155 S840 281 1080 208"/><path opacity="0.53" d="M0 232 C260 264 325 319 538 151 S840 298 1080 214"/><path opacity="0.55" d="M0 235 C260 270 325 305 538 147 S840 315 1080 220"/><path opacity="0.57" d="M0 238 C260 276 325 291 538 143 S840 332 1080 226"/><path opacity="0.59" d="M0 241 C260 282 325 277 538 139 S840 349 1080 232"/><path opacity="0.62" d="M0 244 C260 288 325 263 538 135 S840 366 1080 238"/><path opacity="0.64" d="M0 247 C260 294 325 249 538 131 S840 383 1080 244"/><path opacity="0.66" d="M0 250 C260 300 325 235 538 127 S840 400 1080 250"/><path opacity="0.68" d="M0 253 C260 306 325 221 538 123 S840 417 1080 256"/><path opacity="0.70" d="M0 256 C260 312 325 207 538 119 S840 434 1080 262"/><path opacity="0.73" d="M0 259 C260 318 325 193 538 115 S840 451 1080 268"/><path opacity="0.75" d="M0 262 C260 324 325 179 538 111 S840 468 1080 274"/><path opacity="0.77" d="M0 265 C260 330 325 165 538 107 S840 485 1080 280"/><path opacity="0.79" d="M0 268 C260 336 325 151 538 103 S840 502 1080 286"/><path opacity="0.81" d="M0 271 C260 342 325 137 538 99 S840 519 1080 292"/><path opacity="0.84" d="M0 274 C260 348 325 123 538 95 S840 536 1080 298"/><path opacity="0.86" d="M0 277 C260 354 325 109 538 91 S840 553 1080 304"/><path opacity="0.88" d="M0 280 C260 360 325 95 538 87 S840 570 1080 310"/><path opacity="0.90" d="M0 283 C260 366 325 81 538 83 S840 587 1080 316"/><path opacity="0.92" d="M0 286 C260 372 325 67 538 79 S840 604 1080 322"/><path opacity="0.95" d="M0 289 C260 378 325 53 538 75 S840 621 1080 328"/>
+</svg>
+<div class="label">Estado do painel</div>
+<div id="hdr-st" class="st" role="status">Pronto</div>
+</section>
 <div id="bar"><i id="fill"></i></div>
+<div class="row"><span aria-hidden="true">&gt;_</span>Registro do sistema</div>
 <div id="log" role="log" aria-label="Registro do sistema"></div>
-<div id="foot">RAYZENX9 · PS4 14.05</div>
+</main>
+<footer id="foot">GoldHEN Host<i aria-hidden="true"></i></footer>
 <button id="b" type="button" aria-hidden="true" tabindex="-1">ROOT</button>
 <select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>
