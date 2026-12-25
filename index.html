@@ -33,13 +33,13 @@ svg{display:none}
 <body>
 <header id="hdr">
 <div class="brand">RayZen<span>X9</span></div>
-<div id="hdr-fw">PS4<span>Versão 14.05</span></div>
+<div id="hdr-fw">PS4 <span>Versão 14.05</span></div>
 </header>
 <main>
 <section class="hero">
 
 <div class="label">Andamento do Exploit</div>
-<div id="hdr-st" class="st" role="status">Página aberta</div>
+<div id="hdr-st" class="st" role="status">JavaScript desativado</div>
 <div id="bar" aria-hidden="true"></div>
 </section>
 
@@ -55,7 +55,7 @@ svg{display:none}
 <script>
 (function(){
  var campo=document.getElementById('hdr-st');
- var textos={READY:'Pronto',RUN:'Carregando…',RUNNING:'Carregando…',LOADING:'Carregando…',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Carregado',DONE:'Carregado',LOADED:'Carregado'};
+ var textos={INIT:'Iniciando…',STARTING:'Iniciando…',WAITING:'Aguardando…',READY:'Pronto',RUN:'Carregando…',RUNNING:'Carregando…',LOADING:'Carregando…',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Carregado',DONE:'Carregado',LOADED:'Carregado'};
  function traduzir(){
   var chave=campo.textContent.trim().toUpperCase().replace(/[.…!_]+$/,'');
   var erro=/\b(ERR(?:O|OR)?S?|FAIL(?:ED|URE)?|FALH(?:AS?|OU)|EXCEPTION|EXCEÇÃO|TIMEOUT|TEMPO ESGOTADO|NÃO FOI POSSÍVEL|INCOMPATÍVEL|ACESSO NEGADO)\b/.test(chave.replace(/_/g,' ').replace(/\b(SEM|NO) (ERROS?|ERRORS?|FALHAS?|FAILURES?)\b/g,''));
@@ -63,7 +63,7 @@ svg{display:none}
   var base=chave.replace(/\s*\d+(?:[.,]\d+)?%$/,'').trim();
   var fim=!erro && /^(DONE|SUCCESS|FINISHED|COMPLETED?|FINALIZADO|CONCLU[IÍ]DO|SUCESSO|CARREGADO|LOADED|FINALIZADO COM SUCESSO|CONCLU[IÍ]DO COM SUCESSO)$/.test(base);
   campo.parentNode.classList.toggle('fim',fim);
-  var rotulo=fim?'Finalizado':textos[base]||campo.textContent.replace(/\s*\d+(?:[.,]\d+)?%\s*$/,'').trim()||'Carregando…';
+  var rotulo=erro?'Erro ao carregar':fim?'Finalizado':textos[base]||campo.textContent.replace(/\s*\d+(?:[.,]\d+)?%\s*$/,'').trim()||'Carregando…';
   if(rotulo!==campo.textContent){campo.textContent=rotulo;observador.takeRecords()}
  }
  var observador;
@@ -73,12 +73,15 @@ svg{display:none}
  }
  campo.textContent='Carregando…';
  function pronto(){
-   if(campo.textContent==='Carregando…')campo.textContent='Painel carregado';
+   if(campo.textContent==='Carregando…')campo.textContent='Pronto';
  }
  if(document.readyState==='complete')pronto();
  else window.addEventListener('load',pronto);
  window.addEventListener('error',function(){campo.textContent='Erro ao carregar'},true);
 })();
+</script>
+</body>
+</html>
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
 var __lastP=-1;
