@@ -1,41 +1,240 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
+
 <title>RayZenX9 | PS4 14.05</title>
+
 <style>
-*{box-sizing:border-box}html,body{margin:0;background:#000;color:#e9fff1;min-height:100%}body{font:14px/1.55 Consolas,monospace}header{padding:18px 24px;border-bottom:1px solid #14251b;background:#020403;display:flex;align-items:center}.mark{display:inline-block;width:9px;height:9px;background:#00ff78;border-radius:50%;margin-right:12px}.brand{color:#00ff78;font-weight:bold;letter-spacing:2px}.sub,.desc,.note{color:#789184;font-size:12px}#state{margin-left:auto;color:#83ffb8;font-size:11px}main{max-width:900px;margin:auto;padding:24px}h1{font-size:26px;margin-bottom:5px}.panel{margin-top:22px;border:1px solid #14251b;border-radius:12px;background:#080b09;overflow:hidden}.panel-head{padding:14px 16px;color:#83ffb8;border-bottom:1px solid #14251b}#percent{float:right;color:#00ff78}.track{height:3px;background:#102016}#fill{height:100%;width:0;background:#00ff78}#log{min-height:280px;max-height:52vh;overflow:auto;padding:16px;font-size:12px;overflow-wrap:break-word;white-space:pre-wrap}.line{display:block}.time{color:#789184}.ok{color:#83ffb8}.warn{color:#ffd166}.err{color:#ff6262}button{margin-top:16px;border:1px solid #17643b;border-radius:8px;background:#06150c;color:#00ff78;padding:11px 16px;font:inherit;cursor:pointer}footer{text-align:center;color:#789184;border-top:1px solid #14251b;padding:14px;font-size:10px}
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #000;
+    color: #e9fff1;
+    font: 14px/1.6 monospace;
+}
+
+header {
+    padding: 20px;
+    background: #020403;
+    border-bottom: 1px solid #14251b;
+}
+
+.brand {
+    color: #00ff78;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.sub {
+    color: #789184;
+    font-size: 12px;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 24px;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.desc {
+    color: #789184;
+    margin-bottom: 24px;
+}
+
+.panel {
+    background: #050906;
+    border: 1px solid #14251b;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.panel-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid #14251b;
+    color: #83ffb8;
+    font-weight: bold;
+}
+
+#percent {
+    float: right;
+    color: #00ff78;
+}
+
+.track {
+    height: 3px;
+    background: #102016;
+}
+
+#fill {
+    width: 0;
+    height: 100%;
+    background: #00ff78;
+}
+
+#log {
+    min-height: 280px;
+    padding: 16px;
+    color: #b9d8c5;
+    overflow: auto;
+    font-size: 12px;
+}
+
+.line {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.ok {
+    color: #83ffb8;
+}
+
+.warn {
+    color: #ffd166;
+}
+
+.err {
+    color: #ff6262;
+}
+
+.time {
+    color: #547563;
+}
+
+#state {
+    color: #00ff78;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+footer {
+    padding: 18px;
+    text-align: center;
+    border-top: 1px solid #14251b;
+    color: #789184;
+    font-size: 11px;
+}
 </style>
 </head>
+
 <body>
-<header><span class="mark"></span><div><div class="brand">RAYZENX9</div><div class="sub">PS4 · FIRMWARE ALVO 14.05</div></div><div id="state" role="status">AGUARDANDO</div></header>
-<main><h1>PS4 · Firmware 14.05</h1><p class="desc">Verificação do navegador.</p><section class="panel"><div class="panel-head">STATUS DO NAVEGADOR <span id="percent">0%</span></div><div class="track" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div><div id="log" aria-live="polite"></div></section><button id="clear" type="button">LIMPAR REGISTRO</button><p class="note">Diagnóstico local. Nenhum payload é executado.</p></main>
-<footer>RAYZENX9 · BLACK / GREEN · 14.05</footer>
+
+<header>
+    <div class="brand">● RAYZENX9</div>
+    <div class="sub">PS4 · FIRMWARE 14.05</div>
+    <div id="state">VERIFICANDO</div>
+</header>
+
+<main>
+
+    <h1>PS4 · Firmware 14.05</h1>
+    <p class="desc">
+        Verificação do ambiente do navegador.
+    </p>
+
+    <section class="panel">
+
+        <div class="panel-head">
+            STATUS DO SISTEMA
+            <span id="percent">0%</span>
+        </div>
+
+        <div class="track">
+            <div id="fill"></div>
+        </div>
+
+        <div id="log"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    RAYZENX9 · PS4 14.05 · BLACK / GREEN
+</footer>
+
 <script>
-(function(){
-'use strict';
-function $(id){return document.getElementById(id);}
-function write(message,type){var row=document.createElement('span'),stamp=document.createElement('span'),content=document.createElement('span');row.className='line';stamp.className='time';stamp.textContent='['+new Date().toLocaleTimeString()+'] ';content.className=type||'';content.textContent=message;row.appendChild(stamp);row.appendChild(content);$('log').appendChild(row);$('log').scrollTop=$('log').scrollHeight;}
-function setProgress(value){$('fill').style.width=value+'%';$('percent').textContent=value+'%';$('progress').setAttribute('aria-valuenow',String(value));}
-function diagnose(){
-$('state').textContent='VERIFICANDO';setProgress(0);
-try{
-var uaFull=navigator.userAgent||'';
-var isPS4=/PlayStation\s*4/i.test(uaFull);
-write('Interface carregada.','ok');
-write('User-Agent: '+uaFull);
-setProgress(50);
-write(isPS4?'Identificador PS4 encontrado no navegador.':'Identificador PS4 não encontrado.',isPS4?'ok':'warn');
-write('Firmware alvo: 14.05. A versão real não foi validada.','warn');
-$('state').textContent='CONCLUÍDO';
-}catch(error){$('state').textContent='ERRO';write(String(error),'err');}
-setProgress(100);
-}
-$('clear').addEventListener('click',function(){$('log').textContent='';setProgress(0);$('state').textContent='AGUARDANDO';});
-diagnose();
+(function () {
+    "use strict";
+
+    var log = document.getElementById("log");
+    var state = document.getElementById("state");
+    var fill = document.getElementById("fill");
+    var percent = document.getElementById("percent");
+
+    function write(message, type) {
+        var row = document.createElement("div");
+        var time = document.createElement("span");
+        var content = document.createElement("span");
+
+        row.className = "line";
+        time.className = "time";
+        content.className = type || "";
+
+        time.textContent =
+            "[" + new Date().toLocaleTimeString() + "] ";
+
+        content.textContent = message;
+
+        row.appendChild(time);
+        row.appendChild(content);
+        log.appendChild(row);
+
+        log.scrollTop = log.scrollHeight;
+    }
+
+    function setProgress(value) {
+        fill.style.width = value + "%";
+        percent.textContent = value + "%";
+    }
+
+    function verifyBrowser() {
+        setProgress(25);
+
+        write("Interface carregada.", "ok");
+
+        var uaFull = navigator.userAgent || "";
+        var isPS4 = /PlayStation\s*4/i.test(uaFull);
+
+        setProgress(60);
+
+        if (isPS4) {
+            write(
+                "Navegador do PS4 identificado.",
+                "ok"
+            );
+
+            state.textContent = "PS4 IDENTIFICADO";
+        } else {
+            write(
+                "Navegador do PS4 não identificado.",
+                "warn"
+            );
+
+            state.textContent = "DISPOSITIVO NÃO IDENTIFICADO";
+        }
+
+        setProgress(100);
+
+        write("Verificação do navegador concluída.", "ok");
+    }
+
+    verifyBrowser();
+
 })();
 </script>
+
 </body>
 </html>
