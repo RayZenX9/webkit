@@ -25,14 +25,9 @@ svg{display:none}
 .row,#log,#b,#btn-hen,#payload-select,#btn-log,#msg,#out{display:none!important}
 @media(max-aspect-ratio:1/1){#hdr-st{font-size:2.1em}}
 #hdr-st.erro,#hdr-st.erro *{color:#ff4141}
-#medidor{display:flex;align-items:center;width:22em;max-width:86%;margin:auto}
-#bar{flex:1;height:.38em;background:#103320;border-radius:2px;overflow:hidden}
-#fill{display:block;height:100%;background:currentColor;width:0}
-#pct{min-width:4.8em;text-align:right;font-weight:bold}
-.erro+#medidor{color:#ff4141}
-.indefinido #fill{width:28%;animation:busca 1s ease-in-out infinite alternate}
-@keyframes busca{to{transform:translateX(255%)}}
-@media(prefers-reduced-motion:reduce){.indefinido #fill{animation:none}}
+#bar{width:19em;max-width:82%;height:4px;margin:auto;background:repeating-linear-gradient(90deg,currentColor 0,currentColor 2.1%,transparent 2.1%,transparent 2.5%)}
+.erro+#bar{color:#ff4141}
+.hero.fim .label{visibility:hidden}
 </style>
 </head>
 <body>
@@ -48,7 +43,7 @@ svg{display:none}
 </svg>
 <div class="label">Andamento do Exploit</div>
 <div id="hdr-st" class="st" role="status">Pronto</div>
-<div id="medidor"><div id="bar" role="progressbar" aria-label="Carregamento do painel" aria-valuemin="0" aria-valuemax="100"><i id="fill"></i></div><output id="pct">—</output></div>
+<div id="bar" aria-hidden="true"></div>
 </section>
 
 <div class="row"><span aria-hidden="true">&gt;_</span>Registro do sistema</div>
@@ -60,6 +55,28 @@ svg{display:none}
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>
 <a id="btn-log" href="results.log">Registro</a>
 <div id="msg" style="display:none"></div>
+<script>
+(function(){
+ var campo=document.getElementById('hdr-st');
+ var textos={READY:'Pronto',RUN:'Carregando…',RUNNING:'Carregando…',LOADING:'Carregando…',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Carregado',DONE:'Carregado',LOADED:'Carregado'};
+ function traduzir(){
+  var chave=campo.textContent.trim().toUpperCase().replace(/[.…!_]+$/,'');
+  var erro=/\b(ERR(?:O|OR)?S?|FAIL(?:ED|URE)?|FALH(?:AS?|OU)|EXCEPTION|EXCEÇÃO|TIMEOUT|TEMPO ESGOTADO|NÃO FOI POSSÍVEL|INCOMPATÍVEL|ACESSO NEGADO)\b/.test(chave.replace(/_/g,' ').replace(/\b(SEM|NO) (ERROS?|ERRORS?|FALHAS?|FAILURES?)\b/g,''));
+  campo.classList.toggle('erro',erro);
+  var base=chave.replace(/\s*\d+(?:[.,]\d+)?%$/,'').trim();
+  var fim=!erro && /^(DONE|SUCCESS|FINISHED|COMPLETED?|FINALIZADO|CONCLU[IÍ]DO|SUCESSO|CARREGADO|LOADED|FINALIZADO COM SUCESSO|CONCLU[IÍ]DO COM SUCESSO)$/.test(base);
+  campo.parentNode.classList.toggle('fim',fim);
+  var rotulo=fim?'Finalizado':textos[base]||campo.textContent.replace(/\s*\d+(?:[.,]\d+)?%\s*$/,'').trim()||'Carregando…';
+  if(rotulo!==campo.textContent){campo.textContent=rotulo;observador.takeRecords()}
+ }
+ var observador=new MutationObserver(traduzir);
+ observador.observe(campo,{subtree:true,characterData:true,childList:true});
+ traduzir();
+ window.addEventListener('error',function(){campo.textContent='Erro ao carregar'},true);
+})();
+</script>
+</body>
+</html>
 <script>
 (function(){
  var campo=document.getElementById('hdr-st');
