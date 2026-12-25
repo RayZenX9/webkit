@@ -1,7 +1,14 @@
 <!doctype html>
+<html lang="pt-BR">
 <head>
-    <style>
-        *{box-sizing:border-box}
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RayZenX9 | PS4 14.05</title>
+<style>
+*{box-sizing:border-box}
 html{height:100%;background:#030605}
 body{margin:auto;height:100%;max-width:1280px;display:flex;flex-direction:column;padding:5vh 5%;background:radial-gradient(ellipse at 75% 0%,#09312388,transparent 58%),#030605;color:#eefbf5;font:14px/1.65 Consolas,monospace}
 #hdr{display:flex;align-items:center;flex-wrap:wrap;padding:24px;background:linear-gradient(115deg,#11221c,#09100e);border:1px solid #254238;border-radius:16px 16px 0 0;gap:16px}
@@ -23,70 +30,28 @@ body{margin:auto;height:100%;max-width:1280px;display:flex;flex-direction:column
 #foot{padding:15px 24px;background:#0d1713;border:1px solid #20362c;border-top:none;border-radius:0 0 16px 16px}
 @media(max-width:680px){body{padding:12px}#hdr,#log,#foot{padding:15px}#hdr b{width:100%;font-size:15px}#log{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#bar i{transition:none}}
-    </style>
-</head>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RayZenX9 | PS4 14.05</title>
-<style>
 
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000;color:#eee}
-body{font:13px/1.55 "Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
-#hdr{padding:14px 18px;border-bottom:1px solid #292929;background:#000;display:flex;align-items:center;gap:12px;flex:0 0 auto}
-#hdr b{font-size:14px;font-weight:400;letter-spacing:2px;color:#fff}
-#hdr span{font-size:11px;letter-spacing:1px;color:#888}
-#hdr .st{margin-left:auto;font-size:11px;letter-spacing:1px;color:#aaa}
-#hdr .st.ok{color:#fff}
-#hdr .st.bad{color:#f66}
-#hdr .st.run{color:#ddd}
-#log{flex:1 1 auto;overflow-y:auto;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.7;color:#ddd}
-#log .ok{color:#fff}
-#log .bad{color:#ff7777}
-#log .warn{color:#bbb}
-#log .dim{color:#666}
-#bar{height:1px;background:#222;flex:0 0 1px}
-#bar i{display:block;height:100%;width:0;background:#ddd;transition:width .3s}
-#bar.bad i{background:#f66}
-#bar.ok i{background:#fff}
-#foot{padding:10px 18px;border-top:1px solid #292929;background:#000;flex:0 0 auto;color:#777;font-size:11px;letter-spacing:1px}
-#b,#btn-hen,#payload-select,#btn-log{display:none!important}
-#msg,#out{display:none!important}
-
-</style>
-
-<style>
-html,body{background:#000;color:#e9fff1}
-#hdr{background:#020403;border-color:#14251b;padding:18px 24px}
-#hdr b{color:#00ff78;font-weight:700}
-#hdr span{color:#789184}
-#hdr .st,#hdr .st.ok{color:#83ffb8}
-#log{background:#050906;color:#b9d8c5;margin:16px;border:1px solid #14251b;border-radius:12px}
-#log .ok{color:#83ffb8}#log .warn{color:#ffd166}
-#bar{height:3px;flex-basis:3px;background:#102016}#bar i,#bar.ok i{background:#00ff78}#bar.bad i{background:#ff6262}
-#foot{border-color:#14251b;color:#789184}
+#hdr,#foot{flex-shrink:0}
+#log:empty:after{content:"Nenhum registro nesta sessão.";color:#94ad9f}
+#b,#btn-hen,#payload-select,#btn-log,#msg,#out{display:none!important}
 </style>
 </head>
 <body>
 <div id="hdr">
   <b>RAYZENX9 · GOLDHEN HOST</b>
   <span id="hdr-fw">PS4 14.05</span>
-  <div id="hdr-st" class="st">PRONTO</div>
+  <div id="hdr-st" class="st" role="status">PRONTO</div>
 </div>
 <div id="bar"><i id="fill"></i></div>
-<div id="log"></div>
+<div id="log" role="log" aria-label="Registro do sistema"></div>
 <div id="foot">RAYZENX9 · PS4 14.05</div>
-<!-- Hidden compatibility controls: retained for the original script. -->
 <button id="b" type="button" aria-hidden="true" tabindex="-1">ROOT</button>
 <select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>
 <a id="btn-log" href="results.log">LOG</a>
 <div id="msg" style="display:none"></div>
+</body>
+</html>
 <script>
 var __PMAP={"X1408S-IFRAME":2,"X1408S-FONT":4,"X1408S-FACE2":6,"X1408S-S1":8,"X1408S-HIT":9,"X1408S-WARM":10,"X1408S-FREED":11,"X1408S-STR":12,"X1408S-ACC":13,"X1408S-VT":14,"X1408S-VTAB":15,"X1408S-SLOTS":16,"X1408S-CANDS":17,"X1408S-FOUND":18,"X1408S-BASE64":19,"X1408S-VER":20,"X1408S-PRE":21,"X1408S-CF":22,"X1408S-PTR":23,"X1408S-PATCH1":24,"X1408S-API":25,"X1408S-TEST":26,"X1408S-GOLDFETCH":30,"X1408S-DCE-OPEN":32,"X1408S-DCE-CREATE":33,"X1408S-DCE-DELETE":34,"X1408S-START":36,"X1408S-WENTER":38,"X1408S-G-T0":40,"X1408S-WORKER-SPAWNED":42,"X1408S-WORKER-PING":44,"X1408S-WORKER-INIT":46,"X1408S-MC-ENUM":48,"X1408S-SCANSOCK":50,"X1408S-SKIP":51,"X1408S-SCAN":52,"X1408S-WORKER-D":54,"X1408S-WORKER-WALK0":55,"X1408S-WORKER-WALK1":56,"X1408S-WORKER-SETUP":57,"X1408S-WORKER-ARW":58,"X1408S-R9":59,"X1408S-G5A":60,"X1408S-SCAN4":61,"X1408S-RIG":64,"X1408S-W1-READY":66,"X1408S-INIT":67,"X1408S-RIG-WALK":68,"X1408S-RIG-ARW":69,"X1408S-W2-READY":72,"X1408S-PSPAWN-DONE":78,"X1408S-MC-FOUND":82,"X1408S-PARKSREADY":86,"X1408S-PARKS":90,"X1408S-SETUP":93,"X1408S-WIN":96,"X1408S-CHAIN":97,"X1408S-DONE":100,"X1408S-RETRY":0,"X1408S-NOWIN":0};
 var __lastP=-1;
