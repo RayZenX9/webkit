@@ -168,14 +168,24 @@
         setProgress(0);
         write("Iniciando verificação do ambiente...", "ok");
 
-        try {
-          const firmware = detectFirmware();
-          if (!firmware) {
-            state.textContent = "DISPOSITIVO NÃO IDENTIFICADO";
-            write("Não foi possível identificar um navegador de PS4.", "warn");
-            setProgress(100);
-            return;
-          }
+        try function detectDevice() {
+    var ua = navigator.userAgent || "";
+
+    return {
+        isPS4: /PlayStation\s*4/i.test(ua),
+        userAgent: ua
+    };
+}
+
+var device = detectDevice();
+
+write("User-Agent: " + device.userAgent, "info");
+
+if (device.isPS4) {
+    write("Navegador do PS4 identificado.", "ok");
+} else {
+    write("Dispositivo não identificado.", "warn");
+}
 
           write(`Firmware detectado: ${firmware}.`, "ok");
           if (firmware !== "14.05") {
