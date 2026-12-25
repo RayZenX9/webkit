@@ -55,15 +55,15 @@ svg{display:none}
 <script>
 (function(){
  var campo=document.getElementById('hdr-st');
- var textos={INIT:'Iniciando…',STARTING:'Iniciando…',WAITING:'Aguardando…',READY:'Pronto',RUN:'Carregando…',RUNNING:'Carregando…',LOADING:'Carregando…',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Carregado',DONE:'Carregado',LOADED:'Carregado'};
+ var textos={INIT:'Iniciando…',STARTING:'Iniciando…',WAITING:'Aguardando…',READY:'Pronto',CARREGANDO:'Executando o GoldHen',RUN:'Executando o GoldHen',RUNNING:'Executando o GoldHen',LOADING:'Executando o GoldHen',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Pronto',DONE:'Pronto',LOADED:'Pronto'};
  function traduzir(){
   var chave=campo.textContent.trim().toUpperCase().replace(/[.…!_]+$/,'');
   var erro=/\b(ERR(?:O|OR)?S?|FAIL(?:ED|URE)?|FALH(?:AS?|OU)|EXCEPTION|EXCEÇÃO|TIMEOUT|TEMPO ESGOTADO|NÃO FOI POSSÍVEL|INCOMPATÍVEL|ACESSO NEGADO)\b/.test(chave.replace(/_/g,' ').replace(/\b(SEM|NO) (ERROS?|ERRORS?|FALHAS?|FAILURES?)\b/g,''));
   campo.classList.toggle('erro',erro);
   var base=chave.replace(/\s*\d+(?:[.,]\d+)?%$/,'').trim();
   var fim=!erro && /^(DONE|SUCCESS|FINISHED|COMPLETED?|FINALIZADO|CONCLU[IÍ]DO|SUCESSO|CARREGADO|LOADED|FINALIZADO COM SUCESSO|CONCLU[IÍ]DO COM SUCESSO)$/.test(base);
-  campo.parentNode.classList.toggle('fim',fim);
-  var rotulo=erro?'Erro ao carregar':fim?'Finalizado':textos[base]||campo.textContent.replace(/\s*\d+(?:[.,]\d+)?%\s*$/,'').trim()||'Carregando…';
+
+  var rotulo=erro?'Erro ao carregar':fim?'Pronto':textos[base]||campo.textContent.replace(/\s*\d+(?:[.,]\d+)?%\s*$/,'').trim()||'Executando o GoldHen';
   if(rotulo!==campo.textContent){campo.textContent=rotulo;observador.takeRecords()}
  }
  var observador;
@@ -71,9 +71,9 @@ svg{display:none}
  observador=new MutationObserver(traduzir);
  observador.observe(campo,{subtree:true,characterData:true,childList:true});
  }
- campo.textContent='Carregando…';
+ campo.textContent='Iniciando…';
  function pronto(){
-   if(campo.textContent==='Carregando…')campo.textContent='Pronto';
+   if(campo.textContent==='Iniciando…')campo.textContent='Pronto';
  }
  if(document.readyState==='complete')pronto();
  else window.addEventListener('load',pronto);
