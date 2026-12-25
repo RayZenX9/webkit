@@ -55,7 +55,7 @@ svg{display:none}
 <script>
 (function(){
  var campo=document.getElementById('hdr-st');
- var textos={INIT:'Iniciando…',STARTING:'Iniciando…',WAITING:'Aguardando…',READY:'Pronto',CARREGANDO:'Executando o GoldHen',RUN:'Executando o GoldHen',RUNNING:'Executando o GoldHen',LOADING:'Executando o GoldHen',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Pronto',DONE:'Pronto',LOADED:'Pronto'};
+ var textos={INIT:'Iniciando…',STARTING:'Iniciando…',WAITING:'Aguardando…',READY:'Pronto',CARREGANDO:'Executando o GoldHEN',RUN:'Executando o GoldHEN',RUNNING:'Executando o GoldHEN',LOADING:'Executando o GoldHEN',RETRY:'Tentando novamente…',RETRYING:'Tentando novamente…',FAIL:'Erro ao carregar',FAILED:'Erro ao carregar',ERROR:'Erro ao carregar',SUCCESS:'Pronto',DONE:'Pronto',LOADED:'Pronto'};
  function traduzir(){
   var chave=campo.textContent.trim().toUpperCase().replace(/[.…!_]+$/,'');
   var erro=/\b(ERR(?:O|OR)?S?|FAIL(?:ED|URE)?|FALH(?:AS?|OU)|EXCEPTION|EXCEÇÃO|TIMEOUT|TEMPO ESGOTADO|NÃO FOI POSSÍVEL|INCOMPATÍVEL|ACESSO NEGADO)\b/.test(chave.replace(/_/g,' ').replace(/\b(SEM|NO) (ERROS?|ERRORS?|FALHAS?|FAILURES?)\b/g,''));
@@ -63,7 +63,7 @@ svg{display:none}
   var base=chave.replace(/\s*\d+(?:[.,]\d+)?%$/,'').trim();
   var fim=!erro && /^(DONE|SUCCESS|FINISHED|COMPLETED?|FINALIZADO|CONCLU[IÍ]DO|SUCESSO|CARREGADO|LOADED|FINALIZADO COM SUCESSO|CONCLU[IÍ]DO COM SUCESSO)$/.test(base);
 
-  var rotulo=erro?'Erro ao carregar':fim?'Pronto':textos[base]||campo.textContent.replace(/\s*\d+(?:[.,]\d+)?%\s*$/,'').trim()||'Executando o GoldHen';
+  var rotulo=erro?'Erro ao carregar':fim?'Pronto':textos[base]||campo.textContent.replace(/\s*\d+(?:[.,]\d+)?%\s*$/,'').trim()||'Executando o GoldHEN';
   if(rotulo!==campo.textContent){campo.textContent=rotulo;observador.takeRecords()}
  }
  var observador;
